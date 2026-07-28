@@ -1,0 +1,395 @@
+/*
+파일 위치:
+/css/style.css
+*/
+
+/* ==========================================
+   1. 기본 설정 및 디자인 변수 (Theme Variables)
+   ========================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+  --color-main: #0B1E3A;
+  --color-secondary: #173A73;
+  --color-point: #4FC3F7;
+  --color-bg: #06101F;
+  --color-text: #FFFFFF;
+  --color-text-muted: #A0B3D6;
+  --color-card-bg: rgba(23, 58, 115, 0.35);
+  --color-card-border: rgba(79, 195, 247, 0.25);
+  --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  --header-height: 70px;
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+/* ==========================================
+   2. 배경 애니메이션 (Stars & Fireflies)
+   ========================================== */
+.bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at bottom, #0B1E3A 0%, #06101F 100%);
+}
+
+/* 움직이는 별 배경 효과 */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, #4FC3F7, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 230px 190px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 300px 80px, #4FC3F7, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 350px 350px;
+  opacity: 0.6;
+  animation: moveStars 120s linear infinite;
+}
+
+@keyframes moveStars {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-350px, -350px); }
+}
+
+/* 반딧불 빛 효과 */
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-point);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-point), 0 0 20px var(--color-point);
+  opacity: 0;
+  animation: floatFirefly 8s ease-in-out infinite;
+}
+
+.firefly:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; animation-duration: 9s; }
+.firefly:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; animation-duration: 11s; }
+.firefly:nth-child(3) { top: 80%; left: 30%; animation-delay: 4s; animation-duration: 7s; }
+.firefly:nth-child(4) { top: 35%; left: 70%; animation-delay: 1s; animation-duration: 10s; }
+.firefly:nth-child(5) { top: 75%; left: 55%; animation-delay: 3s; animation-duration: 8s; }
+
+@keyframes floatFirefly {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-30px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+}
+
+/* ==========================================
+   3. 헤더 레이아웃 (Header / Nav)
+   ========================================== */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: rgba(6, 16, 31, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(79, 195, 247, 0.15);
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: var(--max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease;
+}
+
+.header-logo:hover {
+  color: var(--color-point);
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 8px 12px;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-point);
+}
+
+/* 드롭다운 서브 메뉴 */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background-color: rgba(11, 30, 58, 0.95);
+  border: 1px solid var(--color-card-border);
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 150px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.nav-item:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-link:hover {
+  background-color: rgba(79, 195, 247, 0.1);
+  color: var(--color-point);
+}
+
+/* 모바일 메뉴 토글 버튼 */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ==========================================
+   4. 본문 공통 레이아웃 (Main Container)
+   ========================================== */
+#site-main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 40px) 20px 60px 20px;
+  min-height: calc(100vh - 80px);
+}
+
+.page-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+/* UI 카드 컴포넌트 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  padding: 24px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-point);
+  box-shadow: 0 8px 20px rgba(79, 195, 247, 0.15);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-point);
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* 공통 버튼 스타일 */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-card-border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-point);
+  color: var(--color-bg);
+  box-shadow: 0 0 12px rgba(79, 195, 247, 0.4);
+}
+
+/* ==========================================
+   5. 푸터 (Footer)
+   ========================================== */
+#site-footer {
+  border-top: 1px solid rgba(79, 195, 247, 0.1);
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  background-color: rgba(6, 16, 31, 0.9);
+}
+
+/* ==========================================
+   6. 반응형 웹 디자인 (Responsive Design)
+   ========================================== */
+@media (max-width: 768px) {
+  .header-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background-color: rgba(11, 30, 58, 0.98);
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-card-border);
+    display: none;
+  }
+
+  .header-nav.is-open {
+    display: flex;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dropdown-menu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    background-color: rgba(6, 16, 31, 0.5);
+    border: none;
+    border-radius: 0;
+    opacity: 1;
+    visibility: visible;
+    display: none;
+    padding: 4px 0;
+  }
+
+  .nav-item.is-active .dropdown-menu {
+    display: block;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

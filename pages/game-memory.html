@@ -1,0 +1,87 @@
+.game-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 8px;
+}
+
+.info-box {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.info-highlight {
+  color: var(--color-point);
+  font-weight: 700;
+}
+
+.grid-board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  background-color: rgba(11, 30, 58, 0.8);
+  border: 2px solid var(--color-card-border);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  touch-action: manipulation;
+}
+
+.jewel-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background-color: rgba(23, 58, 115, 0.5);
+  border: 1px solid rgba(79, 195, 247, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.jewel-tile.selected {
+  border: 2px solid #FFFFFF;
+  background-color: rgba(79, 195, 247, 0.4);
+  transform: scale(1.08);
+  box-shadow: 0 0 12px var(--color-point);
+}
+
+.controls {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .grid-board {
+    gap: 4px;
+    padding: 6px;
+  }
+  .jewel-tile {
+    font-size: 1.4rem;
+  }
+}
+<div class="game-container">
+  <div class="game-info">
+    <div class="info-box">점수: <span id="currentScore" class="info-highlight">0</span></div>
+    <div class="info-box">남은 시간: <span id="timeLeft" class="info-highlight">60</span>초</div>
+    <div class="info-box">최고 점수: <span id="highScore" class="info-highlight">0</span></div>
+  </div>
+
+  <div class="grid-board" id="board"></div>
+
+  <div class="controls">
+    <button class="btn" id="startBtn">새 게임 시작</button>
+  </div>
+</div>

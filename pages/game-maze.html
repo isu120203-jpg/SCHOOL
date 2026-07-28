@@ -1,0 +1,131 @@
+.game-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 8px;
+}
+
+.info-box {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.info-highlight {
+  color: var(--color-point);
+  font-weight: 700;
+}
+
+.maze-board {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  gap: 2px;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  background-color: rgba(6, 16, 31, 0.9);
+  border: 2px solid var(--color-card-border);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 3px;
+  user-select: none;
+}
+
+.cell.wall {
+  background-color: var(--color-secondary);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+}
+
+.cell.path {
+  background-color: rgba(11, 30, 58, 0.4);
+}
+
+.cell.player {
+  background-color: rgba(79, 195, 247, 0.3);
+}
+
+.cell.goal {
+  background-color: rgba(255, 215, 0, 0.2);
+}
+
+/* 방향키 패드 (모바일 대응) */
+.d-pad {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  grid-template-rows: repeat(2, 50px);
+  gap: 8px;
+  justify-content: center;
+}
+
+.d-btn {
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-card-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.d-btn:active {
+  background-color: var(--color-point);
+  color: var(--color-bg);
+}
+
+.btn-up { grid-column: 2; grid-row: 1; }
+.btn-left { grid-column: 1; grid-row: 2; }
+.btn-down { grid-column: 2; grid-row: 2; }
+.btn-right { grid-column: 3; grid-row: 2; }
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .cell {
+    font-size: 0.9rem;
+  }
+}
+<div class="game-container">
+  <div class="game-info">
+    <div class="info-box">걸음 수: <span id="stepCount" class="info-highlight">0</span></div>
+    <div class="info-box">시간: <span id="timerText" class="info-highlight">0</span>초</div>
+    <div class="info-box">최단 시간: <span id="bestRecord" class="info-highlight">-</span></div>
+  </div>
+
+  <div class="maze-board" id="mazeBoard"></div>
+
+  <div class="d-pad">
+    <button class="d-btn btn-up" id="btnUp">▲</button>
+    <button class="d-btn btn-left" id="btnLeft">◄</button>
+    <button class="d-btn btn-down" id="btnDown">▼</button>
+    <button class="d-btn btn-right" id="btnRight">►</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="restartBtn">미로 재생성</button>
+  </div>
+</div>

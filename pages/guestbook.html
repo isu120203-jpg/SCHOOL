@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방명록 - Mystical Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* 방명록 전용 스타일 */
+    .guestbook-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .guestbook-form {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: rgba(6, 16, 31, 0.7);
+      border: 1px solid var(--color-card-border);
+      border-radius: 8px;
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--color-point);
+      box-shadow: 0 0 8px rgba(79, 195, 247, 0.3);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .entry-card {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(79, 195, 247, 0.15);
+      padding-bottom: 8px;
+    }
+
+    .entry-author {
+      font-weight: 700;
+      color: var(--color-point);
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .entry-date {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .entry-content {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #E57373;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .delete-btn:hover {
+      background-color: rgba(229, 115, 115, 0.2);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <main id="site-main">
+    <section class="page-header">
+      <h1 class="page-title">✧ 방명록 (Guestbook) ✧</h1>
+      <p class="page-subtitle">이 차원의 포털을 다녀간 흔적이나 자유로운 메시지를 남겨주세요.</p>
+    </section>
+
+    <div class="guestbook-container">
+      <form class="guestbook-form" id="guestbookForm">
+        <div class="form-group">
+          <label class="form-label" for="authorInput">닉네임</label>
+          <input type="text" id="authorInput" class="form-input" placeholder="닉네임을 입력하세요 (최대 10자)" maxlength="10" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="messageInput">메시지</label>
+          <textarea id="messageInput" class="form-textarea" placeholder="따뜻한 한마디나 후기를 남겨주세요." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">방명록 남기기</button>
+        </div>
+      </form>
+
+      <section class="entries-list" id="entriesList">
+        </section>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <p>© 2026 Mystical Portal. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/header.js"></script>
+  <script>
+    (function() {
+      var guestbookForm = document.getElementById('guestbookForm');
+      var authorInput = document.getElementById('authorInput');
+      var messageInput = document.getElementById('messageInput');
+      var entriesList = document.getElementById('entriesList');
+
+      var STORAGE_KEY = 'mystical_guestbook_entries';
+
+      // 저장된 방명록 불러오기
+      function loadEntries() {
+        var savedData = localStorage.getItem(STORAGE_KEY);
+        var entries = savedData ? JSON.parse(savedData) : [];
+        renderEntries(entries);
+      }
+
+      // 방명록 저장하기
+      function saveEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      // 날짜 포맷 함수 (YYYY.MM.DD HH:mm)
+      function formatDate(dateString) {
+        var d = new Date(dateString);
+        var year = d.getFullYear();
+        var month = ('0' + (d.getMonth() + 1)).slice(-2);
+        var day = ('0' + d.getDate()).slice(-2);
+        var hours = ('0' + d.getHours()).slice(-2);
+        var minutes = ('0' + d.getMinutes()).slice(-2);
+        return year + '.' + month + '.' + day + ' ' + hours + ':' + minutes;
+      }
+
+      // 방명록 화면 렌더링
+      function renderEntries(entries) {
+        entriesList.innerHTML = '';
+
+        if (entries.length === 0) {
+          entriesList.innerHTML = '<div class="empty-msg">아직 남겨진 메시지가 없습니다. 첫 번째 방명록의 주인공이 되어보세요! ✨</div>';
+          return;
+        }
+
+        for (var i = 0; i < entries.length; i++) {
+          (function(entry, index) {
+            var card = document.createElement('article');
+            card.className = 'entry-card';
+
+            var header = document.createElement('div');
+            header.className = 'entry-header';
+
+            var author = document.createElement('div');
+            author.className = 'entry-author';
+            author.innerHTML = '✧ ' + escapeHtml(entry.author);
+
+            var rightBox = document.createElement('div');
+            rightBox.style.display = 'flex';
+            rightBox.style.alignItems = 'center';
+            rightBox.style.gap = '10px';
+
+            var date = document.createElement('span');
+            date.className = 'entry-date';
+            date.textContent = formatDate(entry.date);
+
+            var deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.textContent = '삭제';
+            deleteBtn.addEventListener('click', function() {
+              deleteEntry(index);
+            });
+
+            rightBox.appendChild(date);
+            rightBox.appendChild(deleteBtn);
+
+            header.appendChild(author);
+            header.appendChild(rightBox);
+
+            var content = document.createElement('div');
+            content.className = 'entry-content';
+            content.textContent = entry.message;
+
+            card.appendChild(header);
+            card.appendChild(content);
+
+            entriesList.appendChild(card);
+          })(entries[i], i);
+        }
+      }
+
+      // HTML 이스케이프 처리
+      function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // 새 방명록 추가
+      guestbookForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var author = authorInput.value.trim();
+        var message = messageInput.value.trim();
+
+        if (!author || !message) return;
+
+        var savedData = localStorage.getItem(STORAGE_KEY);
+        var entries = savedData ? JSON.parse(savedData) : [];
+
+        var newEntry = {
+          author: author,
+          message: message,
+          date: new Date().toISOString()
+        };
+
+        // 최신글이 맨 위로 오도록 배열 앞쪽에 추가
+        entries.unshift(newEntry);
+        saveEntries(entries);
+        renderEntries(entries);
+
+        authorInput.value = '';
+        messageInput.value = '';
+        alert('방명록이 정상적으로 등록되었습니다! 🌟');
+      });
+
+      // 방명록 삭제
+      function deleteEntry(index) {
+        if (confirm('이 방명록을 삭제하시겠습니까?')) {
+          var savedData = localStorage.getItem(STORAGE_KEY);
+          var entries = savedData ? JSON.parse(savedData) : [];
+          entries.splice(index, 1);
+          saveEntries(entries);
+          renderEntries(entries);
+        }
+      }
+
+      // 페이지 로드 시 초기화
+      loadEntries();
+    })();
+  </script>
+</body>
+</html>
